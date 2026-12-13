@@ -1,0 +1,6 @@
+{
+  "name": "Strike Ops",
+  "description": "Shooter táctico 3D en primera persona con combates contra bots, arsenal personalizable, tienda de rondas, mapas 3D y controles móviles avanzados.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

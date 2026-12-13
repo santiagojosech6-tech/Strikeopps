@@ -1,0 +1,80 @@
+{
+  "entities": {
+    "OperatorProfile": {
+      "title": "OperatorProfile",
+      "description": "Authenticated player tactical profile synced across sessions.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the owner." },
+        "displayName": { "type": "string", "description": "Player callsign." },
+        "selectedCharacter": { "type": "string", "description": "Selected character ID." },
+        "selectedWeaponSkin": { "type": "string", "description": "Selected weapon camo ID." },
+        "totalKills": { "type": "integer", "description": "Career kills count." },
+        "matchesWon": { "type": "integer", "description": "Career wins count." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp updated via FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "displayName", "selectedCharacter", "selectedWeaponSkin", "totalKills", "matchesWon", "createdAt", "updatedAt"]
+    },
+    "MatchRoom": {
+      "title": "MatchRoom",
+      "description": "Live multiplayer room for Battle Royale Online, Solo, or Squad matches.",
+      "type": "object",
+      "properties": {
+        "hostId": { "type": "string", "description": "UID of the room host." },
+        "hostName": { "type": "string", "description": "Callsign of the host." },
+        "title": { "type": "string", "description": "Room display title." },
+        "modeName": { "type": "string", "description": "GameMode enum name." },
+        "mapName": { "type": "string", "description": "MapId enum name." },
+        "teamMode": { "type": "string", "enum": ["SOLO", "EQUIPO"], "description": "Solo vs Team playlist format." },
+        "status": { "type": "string", "enum": ["WAITING", "ACTIVE", "FINISHED"], "description": "Room lifecycle state." },
+        "maxPlayers": { "type": "integer", "description": "Max combatant capacity (2..16)." },
+        "playerCount": { "type": "integer", "description": "Current joined player count." },
+        "memberUids": { "type": "string", "description": "Bounded list (max 16) of joined member UIDs." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server creation timestamp." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server update timestamp." }
+      },
+      "required": ["hostId", "hostName", "title", "modeName", "mapName", "teamMode", "status", "maxPlayers", "playerCount", "memberUids", "createdAt", "updatedAt"]
+    },
+    "RoomCombatant": {
+      "title": "RoomCombatant",
+      "description": "Real-time player state synced inside a multiplayer match room.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Combatant UID (matches document ID)." },
+        "roomId": { "type": "string", "description": "Parent room ID." },
+        "displayName": { "type": "string", "description": "Combatant display name." },
+        "characterId": { "type": "string", "description": "CharacterId enum name." },
+        "weaponId": { "type": "string", "description": "Equipped WeaponId enum name." },
+        "teamSide": { "type": "integer", "description": "1 = Ally/Squad A, -1 = Enemy/Squad B, 0 = Solo FFA." },
+        "posX": { "type": "number", "description": "3D world X coordinate." },
+        "posY": { "type": "number", "description": "3D world Y coordinate." },
+        "posZ": { "type": "number", "description": "3D world Z coordinate." },
+        "yawRad": { "type": "number", "description": "Look yaw in radians." },
+        "hp": { "type": "integer", "description": "Current health (0..100)." },
+        "kills": { "type": "integer", "description": "Kills in current match." },
+        "deaths": { "type": "integer", "description": "Deaths in current match." },
+        "alive": { "type": "boolean", "description": "Whether player is alive." },
+        "ready": { "type": "boolean", "description": "Ready toggle in lobby room." },
+        "activeMatch": { "type": "boolean", "description": "Presence flag scoped to room queries." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server creation timestamp." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server sync timestamp." }
+      },
+      "required": ["userId", "roomId", "displayName", "characterId", "weaponId", "teamSide", "posX", "posY", "posZ", "yawRad", "hp", "kills", "deaths", "alive", "ready", "activeMatch", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "OperatorProfile" },
+      "description": "Per-user tactical profile and career sync."
+    },
+    "/rooms/{roomId}": {
+      "schema": { "$ref": "MatchRoom" },
+      "description": "Public WAITING multiplayer lobbies and active matches."
+    },
+    "/rooms/{roomId}/players/{playerId}": {
+      "schema": { "$ref": "RoomCombatant" },
+      "description": "Real-time combatant coordinates, health, and score per room."
+    }
+  }
+}

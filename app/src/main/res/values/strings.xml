@@ -1,0 +1,36 @@
+<resources>
+    <string name="app_name">Strike Ops</string>
+    <string name="lobby_tagline">OPERACIONES TÁCTICAS 3D</string>
+    <string name="btn_deploy">DESPLEGAR</string>
+    <string name="btn_armory">ARMERÍA</string>
+    <string name="btn_characters">PERSONAJES</string>
+    <string name="btn_settings">AJUSTES</string>
+    <string name="tab_mode">MODO DE JUEGO</string>
+    <string name="tab_map">MAPA</string>
+    <string name="tab_difficulty">DIFICULTAD BOTS</string>
+    <string name="hud_hp">SALUD</string>
+    <string name="hud_armor">BLINDAJE</string>
+    <string name="hud_buy_menu">TIENDA TÁCTICA</string>
+    <string name="hud_scoreboard">MARCADOR</string>
+    <string name="hud_pause">PAUSA</string>
+    <string name="hud_resume">REANUDAR</string>
+    <string name="hud_quit">ABANDONAR PARTIDA</string>
+    <string name="hud_rematch">JUGAR DE NUEVO</string>
+    <string name="hud_back_lobby">VOLVER AL LOBBY</string>
+    <string name="hud_reloading">RECARGANDO…</string>
+    <string name="hud_uav_ready">UAV LISTO</string>
+    <string name="hud_uav_active">UAV ACTIVO</string>
+    <string name="cd_hero_banner">Ilustración táctica de operador de fuerzas especiales en combate</string>
+    <string name="cd_back">Volver</string>
+    <string name="cd_pause">Pausar partida</string>
+    <string name="cd_scoreboard">Ver tabla de posiciones</string>
+    <string name="cd_buy_menu">Abrir tienda de armas</string>
+    <string name="cd_fire">Disparar arma</string>
+    <string name="cd_ads">Apuntar con mira</string>
+    <string name="cd_reload">Recargar munición</string>
+    <string name="cd_jump">Saltar</string>
+    <string name="cd_crouch">Agacharse</string>
+    <string name="cd_grenade">Lanzar granada</string>
+    <string name="cd_uav">Activar radar UAV</string>
+    <string name="cd_inspect">Inspeccionar arma</string>
+</resources>
